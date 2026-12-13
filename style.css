@@ -6,7 +6,6 @@ button,summary,input,label{cursor:pointer}
 ol,ul,figure,h2,h3,fieldset{padding:0;margin:0}
 ol,ul{list-style:none}
 .sr,.bascules input,.formules input{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
-.definitions{position:absolute}
 :focus-visible,.bascules input:focus-visible+span,.formules input:focus-visible+span{outline:2px solid white;outline-offset:4px}
 .tete a:focus-visible{outline-color:#28466a}
 :root {
@@ -734,14 +733,6 @@ fieldset{border:0;min-width:0}
  .carte summary{padding-top:1rem;gap:.67rem}
  .total{font-size:2.38rem}
 }
-/* Les seuls calques transitoires sont le contenu qui sort et un reflet. */
-.ecran[data-sortie][hidden]{display:block!important;position:fixed;z-index:3;pointer-events:none;user-select:none}
-.ecran.partage[data-sortie][hidden]{display:grid!important}
-.lueur{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:clip}
-.lueur i{position:absolute;display:block;width:640px;height:712px;margin:-356px 0 0 -320px;border-radius:50%;background:radial-gradient(closest-side,transparent 47%,#98e4fa0a 56%,#93c7ff21 67%,#94d9fe47 74%,#c9faff73 78%,#baebfc23 81%,transparent 92%);will-change:transform,opacity}
-@media(max-width:809px){.ecran.partage[data-sortie][hidden]{display:block!important}}
-@media(max-height:500px) and (min-width:600px){.ecran.partage[data-sortie][hidden]{display:grid!important}}
-@media print{.lueur,.ecran[data-sortie]{display:none!important}}
 .frise.egales li:nth-child(2)::after{right:50%}
 @media(min-width:810px){
  .affiche[data-ecran=offres]:has(.carte[open]) .bloc{padding-block:.78rem}
@@ -752,6 +743,22 @@ fieldset{border:0;min-width:0}
  .cartes:has(.carte[open]) .carte summary{padding-block:.79rem;row-gap:.32rem}
  .affiche[data-ecran=offres]:has(.carte[open]) .bloc{padding-block:.78rem}
 }
-@media(prefers-reduced-motion:no-preference){
- .bloc{will-change:opacity}
+/* L’onde est superposée à la page. Un seul écran participe à la mise en page. */
+html[data-onde] #page{pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ html[data-onde="legere"]::view-transition-group(root){animation:none}
+ html[data-onde="legere"]::view-transition-old(root),
+ html[data-onde="legere"]::view-transition-new(root){
+  mix-blend-mode:normal;
+  transform-origin:var(--origine);
+  animation:retrait .78s var(--sortie) both
+ }
+ html[data-onde="legere"]::view-transition-new(root){
+  animation:reveler .78s cubic-bezier(.35,.06,.15,1) both
+ }
+ @keyframes retrait{to{transform:scale(.985)}}
+ @keyframes reveler{
+  from{clip-path:ellipse(0 0 at var(--origine));transform:scale(1.025)}
+  to{clip-path:ellipse(var(--rx) var(--ry) at var(--origine));transform:scale(1)}
+ }
 }

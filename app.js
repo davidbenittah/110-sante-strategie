@@ -78,8 +78,11 @@
     const actif = etapes[p];
     if(!actif) return;
     const debut = position < 0;
-    position = p;
     const remplacer = () => {
+      position = p;
+      if (ev && location.hash !== '#'+actif.id) {
+        try { history.pushState(null,'','#'+actif.id); } catch { location.hash = actif.id; }
+      }
       menu(false);
       if($('#grand').open) $('#grand').close();
       etapes.forEach((el,i)=>{
@@ -101,15 +104,13 @@
       if(!debut) actif.querySelector('.question').focus({preventScroll:true});
       window.scrollTo(0,0);
     };
-    if(!debut && window.passage110) window.passage110(plateau, remplacer, ev);
+    if(!debut && window.passage110) window.passage110(remplacer, ev);
     else remplacer();
   }
   function changer(id,ev) {
     const n = noms.indexOf(id);
     if(n<0) return;
-    if(location.hash!=='#'+id){
-      try{ history.pushState(null,'','#'+id); }catch{location.hash=id;}
-    }
+    if(n===position){menu(false);window.scrollTo(0,0);return;}
     ouvrir(n,ev);
   }
   if ('scrollRestoration' in history) history.scrollRestoration='manual';
