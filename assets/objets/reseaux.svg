@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>Profil Instagram et fiche locale</title>
+<defs>
+<linearGradient id="glaze" x1="0.14" y1="0" x2="0.78" y2="0.94"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3333333333333333" stop-color="#e7ffff" stop-opacity=".16"/><stop offset="0.6666666666666666" stop-color="#e8fcff" stop-opacity=".56"/><stop offset="1" stop-color="#94dbff" stop-opacity=".72"/></linearGradient>
+<filter id="drop" x="-80%" y="-80%" width="260%" height="270%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="5" stdDeviation="4.6" flood-color="#050f29" flood-opacity="0.45"/></filter><filter id="small" x="-80%" y="-80%" width="260%" height="270%" color-interpolation-filters="sRGB"><feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#081736" flood-opacity="0.41"/></filter>
+<linearGradient id="glass" x1="0.2" y1="0.06" x2="0.85" y2="1"><stop offset="0" stop-color="#d5f7ff" stop-opacity=".9"/><stop offset="0.25" stop-color="#8ccefe" stop-opacity=".89"/><stop offset="0.5" stop-color="#4b83d1" stop-opacity=".92"/><stop offset="0.75" stop-color="#21448b" stop-opacity=".87"/><stop offset="1" stop-color="#1e4276" stop-opacity=".89"/></linearGradient><radialGradient id="tile" cx="0.2" cy="0.2" r="1.16"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3333333333333333" stop-color="#e2f7ff"/><stop offset="0.6666666666666666" stop-color="#c7eaff"/><stop offset="1" stop-color="#84c2f2"/></radialGradient><radialGradient id="pin" cx="0.3" cy="0.03" r="1"><stop offset="0" stop-color="#bffeff"/><stop offset="0.25" stop-color="#61dce5"/><stop offset="0.5" stop-color="#25adc2"/><stop offset="0.75" stop-color="#197da3"/><stop offset="1" stop-color="#1c5d98"/></radialGradient><linearGradient id="edge" x1="0" y1="0.1" x2="0.78" y2="1"><stop offset="0" stop-color="#7bbfdf"/><stop offset="0.16666666666666666" stop-color="#d2f3fd"/><stop offset="0.3333333333333333" stop-color="#579ad7"/><stop offset="0.5" stop-color="#2868bc"/><stop offset="0.6666666666666666" stop-color="#5ebbed"/><stop offset="0.8333333333333334" stop-color="#284c99"/><stop offset="1" stop-color="#649ad4"/></linearGradient></defs>
+<g filter="url(#drop)">
+ <g transform="translate(99 84) rotate(-13) skewX(-6)">
+
+ <rect x="-60" y="-58" width="124" height="124" rx="32" fill="url(#edge)" stroke="#8cceff" stroke-width="1.4"/>
+ <rect x="-64" y="-64" width="124" height="124" rx="32" fill="url(#glass)" stroke="url(#glaze)" stroke-width="2"/>
+ <rect x="-60" y="-60" width="116" height="116" rx="29" stroke="#f5ffff" stroke-opacity=".48"/>
+ <path d="M-59 17 V-29 Q-59 -59 -29 -59 H27 Q41 -59 52 -42 Q-9 -37 -59 17" fill="#fff" opacity=".24"/>
+  <g transform="translate(-11 -4) scale(.95)" filter="url(#small)" stroke="#eaffff" stroke-width="8">
+   <rect x="-37" y="-37" width="74" height="74" rx="22"/>
+   <circle r="17"/>
+   <circle cx="20" cy="-20" r="5.1" fill="#f1ffff" stroke="none"/>
+  </g>
+ </g>
+ <g transform="translate(203 111) rotate(11) skewX(6)" filter="url(#small)">
+
+ <rect x="-60" y="-58" width="124" height="124" rx="32" fill="url(#edge)" stroke="#8cceff" stroke-width="1.4"/>
+ <rect x="-64" y="-64" width="124" height="124" rx="32" fill="url(#tile)" stroke="url(#glaze)" stroke-width="2"/>
+ <rect x="-60" y="-60" width="116" height="116" rx="29" stroke="#f5ffff" stroke-opacity=".48"/>
+ <path d="M-59 17 V-29 Q-59 -59 -29 -59 H27 Q41 -59 52 -42 Q-9 -37 -59 17" fill="#fff" opacity=".24"/>
+  <path d="M-45 13 L-34 40 L0 49 L40 38 L44 21" stroke="#96c4e4" stroke-width="4.1" stroke-dasharray="4 8"/>
+  <ellipse cx="0" cy="39" rx="15" ry="5.8" stroke="#75a9d8" stroke-width="3"/>
+  <path transform="translate(2 3)" d="M0 40 Q-35 7 -35 -9 A35 35 0 1 1 35 -9 Q35 7 0 40 Z M0 -23 a14 14 0 1 0 .1 0 Z" fill-rule="evenodd" fill="url(#edge)" filter="url(#small)"/>
+  <path d="M0 40 Q-35 7 -35 -9 A35 35 0 1 1 35 -9 Q35 7 0 40 Z M0 -23 a14 14 0 1 0 .1 0 Z" fill-rule="evenodd" fill="url(#pin)" stroke="#ebffff" stroke-width="1.45"/>
+  <path d="M-31 -11 Q-29 -34 -6 -39" fill="none" stroke="#f0ffff" stroke-width="3" opacity=".84"/>
+  <path d="M-23 8 Q-18 16 -3 32" fill="none" stroke="#aafaff" stroke-width="2" opacity=".48"/>
+ </g>
+</g>
+</svg>
