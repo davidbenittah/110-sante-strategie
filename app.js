@@ -85,6 +85,7 @@
       }
       menu(false);
       if($('#grand').open) $('#grand').close();
+      if($('#lecteur-film').open) $('#lecteur-film').close();
       etapes.forEach((el,i)=>{
         el.hidden = i!==p;
         if (i===p) sommaire.children[i].setAttribute('aria-current','step');
@@ -152,6 +153,44 @@
     }else musique.pause();
   };
   document.addEventListener('visibilitychange',()=>{if(document.hidden)musique.pause();});
+  // Le lien direct reste disponible sans JavaScript. Aucun média du film avant le clic.
+  const lecteur = $('#lecteur-film'), voirFilm = $('.ouvrir-film');
+  if (typeof lecteur.showModal === 'function') {
+    const video = lecteur.querySelector('video');
+    const sousTitres = video.querySelector('track');
+    const erreur = lecteur.querySelector('.erreur-film');
+    let reprendreMusique = false;
+    voirFilm.addEventListener('click', ev => {
+      if (ev.altKey || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
+      ev.preventDefault();
+      if (lecteur.open) return;
+      reprendreMusique = !musique.paused;
+      musique.pause();
+      erreur.hidden = true;
+      video.hidden = false;
+      lecteur.showModal();
+      video.src = voirFilm.href;
+      if (!sousTitres.hasAttribute('src')) sousTitres.src = sousTitres.dataset.src;
+      // Les commandes natives restent accessibles si le navigateur exige un second geste.
+      video.play().catch(() => {});
+    });
+    video.addEventListener('error', () => {
+      if (!lecteur.open || !video.hasAttribute('src')) return;
+      video.hidden = true;
+      erreur.hidden = false;
+    });
+    lecteur.addEventListener('click', ev => {
+      if (ev.target === lecteur) lecteur.close();
+    });
+    lecteur.addEventListener('close', () => {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      if (position === 0) voirFilm.focus({preventScroll:true});
+      if (reprendreMusique && !document.hidden) musique.play().catch(etatSon);
+      reprendreMusique = false;
+    });
+  }
   // Ouverture native du dialogue, retour du focus sur l'exemple choisi à la fermeture.
   const grand = document.querySelector('#grand');
   if (typeof grand.showModal === 'function') {
